@@ -1,0 +1,6 @@
+{
+  "name": "FF MAX Arena",
+  "description": "Free Fire MAX tournament gallery with category navigation, player registration, wallet balance, and dynamic admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

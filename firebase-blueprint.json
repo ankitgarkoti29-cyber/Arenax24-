@@ -1,0 +1,344 @@
+{
+  "entities": {
+    "TournamentCategory": {
+      "title": "Tournament Category",
+      "description": "A Free Fire MAX game mode category displayed in the ALL TOURNAMENT gallery.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48,
+          "description": "Category display title rendered in uppercase."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe identifier slug."
+        },
+        "iconKey": {
+          "type": "string",
+          "enum": [
+            "crosshair",
+            "map",
+            "flame",
+            "target",
+            "shield",
+            "swords",
+            "crown",
+            "zap",
+            "trophy",
+            "skull",
+            "moon"
+          ],
+          "description": "Game-mode icon key."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180000,
+          "description": "Asset URL or compact resized data URL for category banner."
+        },
+        "artKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48,
+          "description": "Optional built-in artwork identifier."
+        },
+        "order": {
+          "type": "number",
+          "description": "Numeric display sort order."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether visible in the player tournament gallery."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["name", "slug", "iconKey", "order", "isActive", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "An individual match/tournament inside a category.",
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Parent category document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "Tournament title."
+        },
+        "bannerUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180000,
+          "description": "Optional tournament banner image or compact data URL."
+        },
+        "artKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48,
+          "description": "Optional built-in artwork fallback key."
+        },
+        "mapName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Free Fire MAX map name."
+        },
+        "modeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Format label such as Solo, Duo, Squad, or 1v1."
+        },
+        "entryFee": {
+          "type": "number",
+          "description": "Entry fee in INR (>= 0)."
+        },
+        "prizePool": {
+          "type": "number",
+          "description": "Total prize pool in INR (>= 0)."
+        },
+        "totalSlots": {
+          "type": "number",
+          "description": "Total player/team slots."
+        },
+        "availableSlots": {
+          "type": "number",
+          "description": "Remaining open slots."
+        },
+        "matchTime": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "description": "Scheduled match date and time label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "FILLING_FAST", "LIVE", "CLOSED", "COMPLETED"],
+          "description": "Registration status."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "categoryId",
+        "name",
+        "mapName",
+        "modeLabel",
+        "entryFee",
+        "prizePool",
+        "totalSlots",
+        "availableSlots",
+        "matchTime",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private player profile and wallet summary owned by the user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Player display name."
+        },
+        "walletBalance": {
+          "type": "number",
+          "description": "Current wallet balance in INR."
+        },
+        "winningsBalance": {
+          "type": "number",
+          "description": "Cumulative winnings portion of wallet."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["uid", "walletBalance", "winningsBalance", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "Wallet Transaction",
+      "description": "Individual deposit or entry fee ledger entry owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["DEPOSIT", "ENTRY_FEE", "WINNING", "REFUND"],
+          "description": "Transaction type."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive INR amount."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Short ledger description."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        }
+      },
+      "required": ["userId", "type", "amount", "label", "createdAt"]
+    },
+    "Registration": {
+      "title": "Tournament Registration",
+      "description": "Record of a player joining a tournament.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "tournamentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Joined tournament ID."
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Parent category ID."
+        },
+        "tournamentName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "Snapshot of tournament name."
+        },
+        "ign": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "description": "In-game name."
+        },
+        "gameUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 20,
+          "pattern": "^[0-9]+$",
+          "description": "Numeric Free Fire MAX UID."
+        },
+        "entryFee": {
+          "type": "number",
+          "description": "Fee paid."
+        },
+        "prizePool": {
+          "type": "number",
+          "description": "Tournament prize pool."
+        },
+        "matchTime": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "description": "Match timing snapshot."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["REGISTERED", "CONFIRMED", "COMPLETED"],
+          "description": "Registration status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when joined."
+        }
+      },
+      "required": [
+        "userId",
+        "tournamentId",
+        "categoryId",
+        "tournamentName",
+        "ign",
+        "gameUid",
+        "entryFee",
+        "prizePool",
+        "matchTime",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminEntry": {
+      "title": "Admin Entry",
+      "description": "Allowlist entry granting administrator access by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether admin privileges are active."
+        }
+      },
+      "required": ["enabled"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/TournamentCategory" },
+      "description": "Public tournament categories managed exclusively by admins."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Public tournaments listed under categories, managed by admins with controlled slot decrements."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile and wallet balance."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Private wallet ledger entries scoped to userId."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Tournament registrations readable and creatable only by their owning player or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Admin role allowlist collection."
+    }
+  }
+}
